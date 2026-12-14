@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解决方案 · 碧丽化工</title>
+<meta name="claude:search" content="Industry solutions page of 碧丽化工 (BILI / Beauty Chemical): cleaning and laundry programmes for hotels, hospitals, commercial laundries and restaurant kitchens, each with a photo, needs, recommended products and wash steps with dosages. Corporate B2B solutions page with sticky section navigation.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.subnav{position:sticky;top:var(--hh);z-index:20;background:#fff;border-bottom:1px solid var(--line);transition:top .45s cubic-bezier(.4,0,.2,1)}
+body.hdr-hidden .subnav{top:0}
+.subnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a{flex:none;display:flex;align-items:center;min-height:56px;padding:0 18px;font-size:15px;font-weight:500;color:var(--text);border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+.subnav a.on{color:var(--brand);border-color:var(--brand)}
+.ind{scroll-margin-top:calc(var(--hh) + 60px)}
+.ind .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center;margin-bottom:clamp(40px,5vw,64px)}
+.ind:nth-of-type(even) .top .pic{order:2}
+.ind .pic{border-radius:var(--r);overflow:hidden;aspect-ratio:16/11}
+.ind .pic img{width:100%;height:100%;object-fit:cover}
+.ind .no{font-family:var(--fn);font-size:14px;color:var(--muted)}
+.ind h2{font-size:clamp(28px,3vw,40px);margin:10px 0 16px}
+.needs{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.needs li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px;color:var(--text)}
+.needs li::before{content:"";width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='m5 12 4.5 4.5L19 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.ind h3.sub{font-size:18px;margin-bottom:18px}
+.proc{margin-top:clamp(36px,4vw,56px);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.proc .row{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding:18px 24px;border-top:1px solid var(--line);align-items:baseline}
+.proc .row:first-child{border-top:0;background:var(--alt);font-size:13px;color:var(--muted);padding:12px 24px}
+.proc b{font-weight:500}
+.proc .st{font-family:var(--fn);color:var(--brand);font-weight:600}
+.proc span{color:var(--text);font-size:15px}
+@media(max-width:860px){.ind .top{grid-template-columns:1fr}.ind:nth-of-type(even) .top .pic{order:0}.proc .row{grid-template-columns:1fr;gap:2px;padding:14px 18px}.proc .row:first-child{display:none}}
+</style>
+</head>
+<body data-page="solutions">
+
+<section class="banner"><div class="bg"><img src="img/s/lobby.jpg" alt=""></div><div class="wrap"><div class="crumb"><a href="index.html">首页</a> / 解决方案</div><h1>行业解决方案</h1><p>针对不同行业的清洁难点，碧丽提供成套产品与用量建议，并由技术人员现场支援。</p></div></section>
+<nav class="subnav" aria-label="行业"><div class="wrap"><a href="#hotel">酒店宾馆</a><a href="#hospital">医院医疗</a><a href="#laundry">专业洗衣厂</a><a href="#kitchen">餐饮后厨</a></div></nav>
+<div id="inds"></div>
+
+<section class="cta"><img class="deco" src="img/fly_white.png" alt=""><div class="wrap"><div><h2>为您的场景定制方案</h2><p>告诉我们设备、水质与日处理量，我们给出产品组合与用量建议。</p></div><div class="acts"><a class="btn white" href="tel:02988519821">致电 029-88519821</a><a class="btn line" style="color:#fff;border-color:rgba(255,255,255,.4)" href="contact.html">在线咨询</a></div></div></section>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,$$,esc,P,card}=window.BILI;const by=n=>P.find(p=>p.n===n);
+const IND=[
+ {k:'hotel',n:'酒店宾馆',img:'room',d:'从客房到大堂、从布草间到公共卫生间，酒店的清洁需要兼顾效率、气味与材质保护。碧丽为酒店提供客房清洁、地面护理与布草洗涤的整套产品。',needs:['客房卫浴：去除水垢、皂垢与尿渍，同时保护瓷面釉面','大堂石材：底蜡、面蜡与日常保养，保持地面光亮耐磨','地毯与家具：去渍快干、不伤纤维，木器皮具保养上光','布草：洁白蓬松、气味清新，减少发灰发黄'],prods:['中性全能清洁剂','浴室清洁剂','玻璃清洁剂','高泡地毯水','全能免抛面蜡','柠檬家私蜡','空气清新剂','织物柔顺剂']},
+ {k:'hospital',n:'医院医疗',img:'bath',d:'医院被服、病服与手术布草污染重、血渍多，对洗消效果要求严格。碧丽医用洗涤体系以含蛋白酶的去血渍产品为核心，配合医用乳化、漂白与中和。',needs:['含蛋白酶配方，分解血渍与蛋白质污垢','有效氯含量高的医用漂白，处理血红素与色素','最终中和使布草 pH 保持在 7±0.5','易褪色布草（如白大衣）有专用的全能去血渍粉'],prods:['医用强力去血渍粉','医用全能去血渍粉','医用乳化剂','去血渍剂 2 号','医用氯漂粉','医用中和粉','医用酒精凝胶洁手液'],
+  proc:[['预洗','冷水洗涤 5–10 分钟','医用强力去血渍粉 1000–1500 g + 医用乳化剂 300–400 g（每 100 kg 布草）'],['漂白','70–80°C 洗涤 20–30 分钟','医用氯漂粉 800–1000 g（每 100 kg 布草）'],['中和','漂洗干净后洗涤 5 分钟','医用中和粉 600–800 g（每 100 kg 布草），pH 保持 7±0.5']]},
+ {k:'laundry',n:'专业洗衣厂',img:'towels',d:'洗衣厂处理量大、布草种类多，需要稳定可控的洗涤流程。碧丽提供与分配器配套的液体洗涤体系，以及适应不同水质的粉剂产品。',needs:['与洗衣房自动分配器配套的浓缩液体产品','主洗、助洗、漂白、中和、柔顺全流程覆盖','无磷与强力粉剂，适应硬水地区与重污布件','水处理剂螯合矿物质，防止布件发黄发灰'],prods:['主洗液','助洗剂','氧漂剂','增白中和酸剂','织物柔顺剂','无磷强力洗衣粉','水处理剂','特效皂粉'],
+  proc:[['主洗','pH 7–9','主洗液：干布草重量的 0.5–0.8%；重污加助洗剂 0.3–0.8%'],['漂白','80°C 以上保持 15 分钟','氧漂剂：干布草重量的 1.5–2%；白色棉布草可用氯漂白水 50–80 g/10 kg'],['中和','最终过水','增白中和酸剂：0.5–0.8 ml/kg，排水 pH 6.0–6.5'],['柔顺','洗涤最后阶段，常温','织物柔顺剂或柔软剂：40–60 g/10 kg 干衣物']]},
+ {k:'kitchen',n:'餐饮后厨',img:'kitchen',d:'后厨油污重、设备多，清洗剂既要强效去油，也要保护不锈钢与铝制设备。碧丽提供灶台、烟罩、洗碗机与下水道的配套清洁产品。',needs:['灶台与抽油烟机：快速渗透乳化重油垢','运水烟罩：专用清洗剂清除烟罩内油烟污垢','洗碗机：机洗液与催干光亮剂配套使用','水垢与下水道：除垢、除臭、疏通'],prods:['炉灶抽油烟机清洗剂','运水烟罩清洗剂','强力化油剂','洗碗机用机洗液','强力催干光亮剂','水垢净','下水道除臭除霉剂','铝品光亮剂']}
+];
+$('#inds').innerHTML=IND.map((x,i)=>`<section class="sec ind${i%2?' alt':''}" id="${x.k}"><div class="wrap">
+<div class="top"><div class="pic" data-clip><img src="img/s/${x.img}.jpg" alt="${x.n}" loading="lazy"></div>
+<div><span class="no">0${i+1} / 04</span><h2>${x.n}</h2><p class="lead">${x.d}</p><ul class="needs">${x.needs.map(n=>`<li data-rv>${esc(n)}</li>`).join('')}</ul></div></div>
+<h3 class="sub">推荐产品</h3><div class="grid4">${x.prods.map(by).filter(Boolean).map(card).join('')}</div>
+${x.proc?`<div class="proc" data-rv><div class="row"><span>环节</span><span>条件</span><span>产品与用量（参考产品手册）</span></div>${x.proc.map(r=>`<div class="row"><span class="st">${r[0]}</span><b>${r[1]}</b><span>${esc(r[2])}</span></div>`).join('')}</div>`:''}
+</div></section>`).join('');
+window.BILI.onMotion=G=>{
+  const links=$$('.subnav a');
+  const setOn=i=>links.forEach((a,j)=>a.classList.toggle('on',j===i));
+  IND.forEach((x,i)=>ScrollTrigger.create({trigger:'#'+x.k,start:'top 50%',end:'bottom 50%',onEnter:()=>setOn(i),onEnterBack:()=>setOn(i),onLeaveBack:()=>{if(i===0)setOn(-1)}}));
+  if(location.hash){const el=$(location.hash);if(el)setTimeout(()=>{window.BILI.lenis?window.BILI.lenis.scrollTo(el,{offset:-120,immediate:true}):el.scrollIntoView()},60)}
+};
+addEventListener('hashchange',()=>{const el=$(location.hash);if(el){window.BILI.lenis?window.BILI.lenis.scrollTo(el,{offset:-120}):el.scrollIntoView({behavior:'smooth'})}});
+// keep subnav under header
+const hdrObs=new MutationObserver(()=>document.body.classList.toggle('hdr-hidden',$('.hdr').classList.contains('hide')));
+hdrObs.observe($('.hdr'),{attributes:true,attributeFilter:['class']});
+}
+</script>
+</body>
+</html>

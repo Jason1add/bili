@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>产品详情 · 碧丽化工</title>
+<meta name="claude:search" content="Product detail page of 碧丽化工 (BILI / Beauty Chemical): a large real packaging photo beside the product name, series, description, directions for use and safety notes, with phone enquiry buttons and related products from the same series. Corporate B2B product detail layout.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.pd{margin-top:var(--hh);padding:clamp(28px,4vw,48px) 0 clamp(64px,7vw,100px)}
+.pd .crumb{color:var(--muted);margin-bottom:28px;font-size:13px}
+.pd .crumb a:hover{color:var(--brand)}
+.pd .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.stage{position:sticky;top:calc(var(--hh) + 24px);aspect-ratio:1/1;border-radius:var(--r);background:radial-gradient(70% 60% at 50% 42%,#fff,#eef2f7 75%);display:grid;place-items:center;overflow:hidden}
+.stage img{width:72%;height:86%;object-fit:contain;-webkit-box-reflect:below -2px linear-gradient(transparent 85%,rgba(255,255,255,.25))}
+.stage .fl{position:absolute;left:15%;right:15%;bottom:8%;height:12%;background:radial-gradient(50% 50% at 50% 50%,rgba(10,29,55,.14),transparent 70%)}
+.info .sr{display:inline-block;font-size:13px;color:var(--brand);border:1px solid #c9dcf0;border-radius:99px;padding:3px 12px}
+.info h1{font-size:clamp(28px,3.2vw,44px);margin-top:16px}
+.info .en{font-family:var(--fn);color:var(--muted);margin-top:6px}
+.info section{padding:24px 0;border-top:1px solid var(--line)}
+.info section:first-of-type{margin-top:28px}
+.info h2{font-size:15px;color:var(--muted);font-weight:500;margin-bottom:8px}
+.info p{font-size:16px;color:var(--ink)}
+.warn{background:#fff6f2;border-left:3px solid #d4572a;padding:14px 16px;border-radius:0 4px 4px 0}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.nf{padding:120px 0;text-align:center}
+@media(max-width:860px){.pd .grid{grid-template-columns:1fr}.stage{position:relative;top:0;max-width:520px;width:100%;margin:0 auto}}
+</style>
+</head>
+<body data-page="products">
+
+<main class="pd"><div class="wrap" id="pd"></div></main>
+
+<section class="sec alt" id="rel" style="display:none"><div class="wrap"><div class="head"><div><span class="tag">同系列产品</span><h2 class="h2" id="relt">相关产品</h2></div><a class="more" id="rela" href="products.html">查看全部 <span class="ar">→</span></a></div><div class="grid4" id="relg"></div></div></section>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,$$,esc,S,P,card,sName}=window.BILI;
+function show(anim){
+  const id=location.hash.slice(1);const p=P.find(x=>x.id===id)||null;
+  if(!p){$('#pd').innerHTML=`<div class="nf"><h1 class="h2">没有找到这个产品</h1><p class="lead" style="margin:14px auto 28px">链接可能有误，请回到产品中心查看全部产品。</p><a class="btn" href="products.html">返回产品中心</a></div>`;$('#rel').style.display='none';return}
+  document.title=p.n+' · 碧丽化工';
+  $('#pd').innerHTML=`<div class="crumb"><a href="index.html">首页</a> / <a href="products.html">产品中心</a> / <a href="products.html#${p.s}">${sName(p.s)}</a> / ${esc(p.n)}</div>
+  <div class="grid"><div class="stage"><div class="fl"></div><img src="img/p/${p.id}.webp" alt="${esc(p.n)}" width="640" height="760"></div>
+  <div class="info"><span class="sr">${sName(p.s)}</span><h1>${esc(p.n)}</h1><div class="en">${esc(p.e)}</div>
+  <section><h2>产品说明</h2><p>${esc(p.d)}</p></section>
+  <section><h2>使用方法</h2><p>${esc(p.u)}</p></section>
+  ${p.w?`<section><h2>注意事项</h2><p class="warn">${esc(p.w)}</p></section>`:''}
+  <section><h2>采购与技术咨询</h2><p style="margin-bottom:16px">规格、价格与样品请致电销售热线，技术人员可根据您的水质与用量给出推荐方案。</p>
+  <div class="acts"><a class="btn" href="tel:02988519821">致电 029-88519821</a><button class="btn line" id="cp">复制咨询信息</button></div></section></div></div>`;
+  $('#cp').addEventListener('click',()=>window.BILI.copy(`您好，我想咨询碧丽化工的「${p.n}」，请联系我。`,'咨询信息已复制，可粘贴到微信发送给 133 1927 0772'));
+  const rel=P.filter(x=>x.s===p.s&&x.id!==p.id).slice(0,4);
+  $('#rel').style.display=rel.length?'':'none';$('#relt').textContent=sName(p.s);$('#rela').href='products.html#'+p.s;
+  $('#relg').innerHTML=rel.map(card).join('');
+  const G=window.gsap;
+  if(G&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&anim){
+    G.from('.stage img',{y:40,opacity:0,scale:.94,duration:1.1,ease:'power3.out'});
+    G.from('.info>*',{y:24,opacity:0,duration:.8,stagger:.07,ease:'power3.out',delay:.1});
+    if(window.BILI.reveal)window.BILI.reveal($('#relg'));
+    window.BILI.lenis?window.BILI.lenis.scrollTo(0,{immediate:true}):scrollTo(0,0);
+  }
+}
+show(false);
+window.BILI.onMotion=G=>{G.from('.stage img',{y:50,opacity:0,scale:.94,duration:1.2,delay:.5,ease:'power3.out'});G.from('.info>*',{y:24,opacity:0,duration:.8,stagger:.07,delay:.55,ease:'power3.out'})};
+addEventListener('hashchange',()=>show(true));
+}
+</script>
+</body>
+</html>
